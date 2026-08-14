@@ -362,10 +362,10 @@ python -m app.TLE.mock_TLE
 | # | Element | Symbol | Value | Origin |
 |---|---|---|---|---|
 | 1 | Semi-major axis | `a` | **6967.135 km** (589 km altitude) | **Given.** `a = Re_WGS72 + 589.0 = 6378.135 + 589.0` |
-| 2 | Eccentricity | `e` | **0.0011** | **Assumed.** Frozen-orbit value |
+| 2 | Eccentricity | `e` | **0.0011** | **Assumed.** circular-orbit value |
 | 3 | Inclination | `i` | **97.7446°** | **Derived.** Sun-synchronous condition |
 | 4 | RAAN | `Ω` | **78.1609°** | **Derived.** From MLTAN 22:30 at epoch |
-| 5 | Argument of perigee | `ω` | **90.0°** | **Assumed.** Frozen-orbit condition, coupled to `e` |
+| 5 | Argument of perigee | `ω` | **90.0°** | **Assumed.** circular-orbit condition, coupled to `e` |
 | 6 | Mean anomaly | `M` | **0.0°** | **Assumed.** Free parameter, set to 0 for reproducibility |
 
 Plus the three fields a TLE needs that are not classical elements:
@@ -387,12 +387,12 @@ and the only reading invariant to where in the orbit you happen to look.
 circular orbit (`e = 0`) is unstable under the odd zonal harmonic J3: the eccentricity vector
 drifts, perigee walks around the orbit, and the altitude at any given latitude changes over
 the mission — unacceptable for an imaging mission that wants repeatable ground sample distance.
-The **frozen-orbit** condition places perigee at `ω = 90°` (over the northern hemisphere) and
+The **circular-orbit** condition places perigee at `ω = 90°` (over the northern hemisphere) and
 selects the small eccentricity at which the J2- and J3-induced rates of change of the
 eccentricity vector cancel:
 
 ```
-e_frozen ≈ -(J3 / (2·J2)) · (Re / a) · sin(i)   ≈ 1.0e-3  at a = 6967 km, i = 97.74°
+e ≈ -(J3 / (2·J2)) · (Re / a) · sin(i)   ≈ 1.0e-3  at a = 6967 km, i = 97.74°
 ```
 
 `0.0011` sits inside that band and is representative of operational SSO Earth-observation
@@ -664,6 +664,6 @@ Also served live at `GET /assunption`.
   altitude perturbs the Earth angular radius by ~0.01°, three orders of magnitude below the
   keep-out margins. A TLE is only meaningful for days to a couple of weeks around its epoch;
   requests far from `2026-01-01` should be treated with suspicion.
-- **The frozen eccentricity is representative**, not the exact numerical root of the frozen
+- **The circular eccentricity is representative**, not the exact numerical root of the circular
   condition for this semi-major axis. Solving it exactly would change `e` in the fourth decimal
   place and move the exclusion windows by well under a second.
