@@ -1,0 +1,6 @@
+fastapi[standard]==0.141.1
+uvicorn[standard]==0.52.1
+numpy==2.5.1
+skyfield==1.55
+sgp4==2.27
+jplephem==2.24

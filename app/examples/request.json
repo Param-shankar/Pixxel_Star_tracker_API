@@ -1,0 +1,36 @@
+{
+  "endpoint": "POST /visibility/{mode}",
+  "description": "Star-tracker visibility schedule for one TLE over a propagation window. mode is a path parameter and must be 'charging' or 'imaging'.",
+
+  "path_params": {
+    "mode": "imaging"
+  },
+
+  "query_params": {
+    "line1": "1 99001U 26001A   26001.00000000  .00000000  00000-0  12000-3 0  9993",
+    "line2": "2 99001  97.7446  78.1609 0011000  90.0000   0.0000 14.92720527    09",
+    "propogation_duration": 86400,
+    "propagation_timestep": 10
+  },
+
+  "body": [0.7071, 0.0, 0.0, -0.7071],
+
+  "body_notes": [
+    "The body IS the quat array itself - a bare JSON array of 4 floats, scalar-first [w, x, y, z].",
+    "Do NOT wrap it: {\"quat\": [...]} returns 422 'Input should be a valid list', and so does an empty {} body.",
+    "quat is optional; omitting the body entirely uses the default [1.0, 0.0, 0.0, 0.0] (star tracker aligned with the body frame).",
+    "Use ASCII hyphen-minus (U+002D) for negative components. A Unicode minus sign (U+2212) copied from a document or chat fails JSON parsing with 422."
+  ],
+
+  "url": "http://localhost:8000/visibility/imaging?line1=1+99001U+26001A+++26001.00000000++.00000000++00000-0++12000-3+0++9993&line2=2+99001++97.7446++78.1609+0011000++90.0000+++0.0000+14.92720527++++09&propogation_duration=86400&propagation_timestep=10",
+
+  "curl": "curl -X POST 'http://localhost:8000/visibility/imaging?line1=1+99001U+26001A+++26001.00000000++.00000000++00000-0++12000-3+0++9993&line2=2+99001++97.7446++78.1609+0011000++90.0000+++0.0000+14.92720527++++09&propogation_duration=86400&propagation_timestep=10' -H 'Content-Type: application/json' -d '[0.7071,0,0,-0.7071]'",
+
+  "defaults": {
+    "quat": [1.0, 0.0, 0.0, 0.0],
+    "propogation_duration": 86400.0,
+    "propagation_timestep": 10.0
+  },
+
+  "spelling_note": "The duration parameter is spelled 'propogation_duration' (with an o) while the timestep is 'propagation_timestep' (with an a). This mismatch is in the handler signature, so both must be sent exactly as shown."
+}

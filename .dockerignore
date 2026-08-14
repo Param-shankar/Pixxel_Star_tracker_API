@@ -1,0 +1,22 @@
+# local virtualenv — never ship it, the image builds its own
+.venv/
+
+# git metadata (there is a nested repo under app/ too)
+.git/
+**/.git/
+.gitignore
+
+# python build noise
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+
+# macOS noise
+**/.DS_Store
+
+# duplicate ephemeris: only the copy at the repo root is baked into the image
+
+# run artefacts
+*.csv
+
+
